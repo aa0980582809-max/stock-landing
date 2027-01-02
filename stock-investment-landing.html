@@ -1,146 +1,240 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>股票投资专家 | 主力资金追踪 · 私人团队服务</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fragen zu Aktien? Ihre Nachricht für WhatsApp</title>
+  <meta name="description" content="Wählen Sie eine Frage zu Aktienauswahl, Risiken oder Zusammenarbeit für WhatsApp. Erfahren Sie, wie wir Unternehmen bewerten und Kapitalflüsse beobachten.">
+  <meta name="theme-color" content="#082f2e">
+  <link rel="canonical" href="https://aa0980582809-max.github.io/stock-landing/stock-investment-landing.html">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
-      background: #f7f9fc;
-      color: #1f2937;
-      line-height: 1.7;
+    :root {
+      --ink:#122f2c; --muted:#465f5b; --green:#00694f; --night:#082f2e;
+      --mint:#e4f5ec; --line:#d3e0da; --paper:#f6f9f7;
+      --display:Georgia,"Times New Roman",serif;
+      font:17px/1.58 "Segoe UI","Helvetica Neue",Arial,sans-serif;
+      color:var(--ink); background:var(--paper);
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
-    header {
-      background: white;
-      padding: 40px 20px 30px;
-      text-align: center;
-      border-bottom: 1px solid #e5e7eb;
+    *{box-sizing:border-box}
+    body,h1,h2,h3,p,figure,dl,dd{margin:0}
+    html{scroll-behavior:smooth}
+    body{overflow-wrap:break-word}
+    [hidden]{display:none!important}
+    button,a{touch-action:manipulation}
+    a{color:inherit;text-underline-offset:4px}
+    button{font:inherit;cursor:pointer;color:inherit}
+    svg{height:1.25em;width:1.25em;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    :focus-visible,input:focus-visible+span{outline:3px solid #258dcc;outline-offset:4px}
+    .wrap{width:min(1080px,89%);margin-inline:auto}
+    .hero{isolation:isolate;position:relative;color:#fff;background:var(--night)}
+    .hero img,.hero::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
+    .hero::before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(4,37,37,.99),rgba(4,37,37,.91) 30%,rgba(4,37,37,.45) 65%,rgba(4,37,37,.17))}
+    .hero .wrap{padding-block:clamp(60px,7vw,100px) 143px}
+    h1,h2{font:normal clamp(2rem,3.5vw,2.8rem)/1.12 var(--display);letter-spacing:-.035em;text-wrap:balance}
+    h1{font-size:clamp(3.3rem,6.7vw,5.4rem);letter-spacing:-.046em}
+    .hero p{max-width:510px;margin-top:17px;font-size:clamp(1.06rem,1.55vw,1.23rem);line-height:1.5;color:#f2fcf7;text-wrap:pretty}
+    .contact{margin-top:-90px;position:relative;background:white;border-radius:20px;padding:clamp(24px,3.3vw,44px);box-shadow:0 14px 42px #102f2b10,0 1px 3px #102f2b0d;scroll-margin-top:20px}
+    .composer-head,.title,.action,.back,.choice{display:flex;align-items:center}
+    .composer-head{justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .title{font:650 1.28rem/1.25 "Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;gap:11px}
+    .title svg{color:var(--green);width:1.5em;height:1.5em}
+    fieldset{padding:0;border:0;margin:0;min-width:0}
+    .visually-hidden,.choice input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+    .choice{display:inline-flex;position:relative;cursor:pointer}
+    .choices{display:flex;flex-wrap:wrap;gap:7px}
+    .choice span{padding:10px 17px;line-height:1.4;font-size:.91rem;font-weight:600;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line)}
+    .choice:hover span{box-shadow:inset 0 0 0 1px var(--green)}
+    .choice input:checked+span{background:var(--mint);color:#00513c;box-shadow:inset 0 0 0 1px #8ecbb2}
+    .preview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:32px;margin:26px 0 16px}
+    .question{position:relative;padding:19px 24px;border-radius:0 16px 16px 16px;background:#eff6f2;font-size:1.08rem;line-height:1.52;color:#203d36;user-select:text}
+    .question::before{content:"";position:absolute;top:0;left:-9px;border-top:12px solid #eff6f2;border-left:10px solid transparent}
+    .action,.back{gap:10px;justify-content:center;text-decoration:none;font-size:1rem;font-weight:650;line-height:1.3}
+    .action{background:var(--green);color:#fff;padding:17px 23px;border:0;border-radius:10px;min-height:56px}
+    .action:hover{background:#00513c}
+    .notice{font-size:.88rem;color:var(--muted);line-height:1.52}
+    .feedback{margin-top:10px;font-size:.96rem;font-weight:600;color:var(--green)}
+    .feedback:empty{margin:0}
+    .feature{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,96px);padding-block:clamp(54px,6.6vw,88px)}
+    .feature+.feature{border-top:1px solid var(--line)}
+    .feature p,.feature dd,.feature li{color:var(--muted);hyphens:auto}
+    .feature p{margin-top:18px}
+    .feature img{width:100%;height:100%;display:block;min-height:290px;max-height:476px;object-fit:cover;border-radius:14px}
+    .intro img{max-height:340px}
+    .feature dl{margin-top:23px}
+    dt,summary{font-weight:650}
+    dt:not(:first-of-type){margin-top:15px}
+    .team img{align-self:start;max-height:460px}
+    details{border-bottom:1px solid var(--line)}
+    details:first-of-type{margin-top:22px;border-top:1px solid var(--line)}
+    summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:12px;min-height:51px;list-style:none;padding:12px 0}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font:400 1.35rem/1 Arial,sans-serif;color:var(--green)}
+    details[open] summary::after{content:"−"}
+    summary:hover{color:var(--green)}
+    details p{margin:0 20px 18px 0!important}
+    footer{background:var(--night);color:white;padding-block:48px}
+    footer .wrap{display:flex;gap:34px;justify-content:space-between;align-items:center}
+    footer p{font-size:.89rem;color:#d4e8e2;max-width:600px}
+    .back{color:#ccf6e4;white-space:nowrap}
+    .back:hover{text-decoration:underline}
+    @media(max-width:960px){
+      .wrap{width:90%}.composer-head{align-items:flex-start;flex-direction:column;gap:18px}
+      .preview{grid-template-columns:1fr;gap:18px;margin-top:19px}
+      .action{justify-self:start}
+      .feature{gap:34px;grid-template-columns:1.1fr 1fr}
+      footer .wrap{align-items:flex-start;flex-direction:column;gap:20px}
     }
-    h1 { font-size: 2.2rem; color: #111827; margin-bottom: 8px; }
-    .subtitle { font-size: 1.15rem; color: #4b5563; margin-bottom: 24px; }
-    .whatsapp-btn {
-      display: inline-block;
-      background: #25D366;
-      color: white;
-      font-weight: 600;
-      font-size: 1.1rem;
-      padding: 14px 32px;
-      border-radius: 8px;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
-      transition: transform 0.2s;
+    @media(max-width:780px){
+      .feature{grid-template-columns:1fr;gap:26px}
+      .feature img{min-height:0;aspect-ratio:2.25;height:auto;max-height:none;order:-1}
+      .hero p{max-width:min(460px,88%)}
     }
-    .whatsapp-btn:hover { transform: translateY(-2px); }
-    .note { font-size: 0.85rem; color: #6b7280; margin-top: 10px; }
-    section { background: white; margin: 24px 0; padding: 32px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    h2 { font-size: 1.6rem; color: #111827; margin-bottom: 16px; border-left: 4px solid #3b82f6; padding-left: 12px; }
-    h3 { font-size: 1.2rem; color: #1f2937; margin: 18px 0 8px; }
-    p { margin-bottom: 12px; }
-    ul { margin: 12px 0 12px 20px; }
-    li { margin-bottom: 6px; }
-    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
-    .team-card {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 16px;
+    @media(max-width:570px){
+      :root{font-size:16px}
+      .hero .wrap{padding-block:57px 107px}
+      .hero::before{background:linear-gradient(90deg,#042525ef,#042525ad)}
+      .hero p{margin-top:15px;max-width:355px}
+      h1{font-size:clamp(2.16rem,10.5vw,3.4rem)}
+      .contact{border-radius:15px;padding:23px 18px;margin-top:-65px}
+      .title{font-size:1.16rem;gap:8px}
+      .choice span{padding:11px 13px;font-size:.885rem}
+      .choices{gap:6px}
+      .question{padding:16px 17px;font-size:1.04rem}
+      .action{width:100%;min-height:51px;padding:15px}
+      .feature{padding-block:40px}
+      .feature img{aspect-ratio:1.85}
+      footer{padding-block:36px}
     }
-    .team-card strong { color: #1e40af; }
-    .cta-box {
-      text-align: center;
-      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-      padding: 40px 20px;
-    }
-    .hero-img, .section-img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-    .section-img { height: 220px; margin-top: 12px; }
-    footer { text-align: center; padding: 30px 20px; color: #6b7280; font-size: 0.85rem; }
+    @media(max-width:365px){.choice span{font-size:.83rem;padding-inline:9px}.title{font-size:1.06rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80" alt="金融投资" class="hero-img">
-      <h1>股票投资专家</h1>
-      <p class="subtitle">主力资金流向追踪 · 价值投资结合中小型股波段操作</p>
-      <!-- 把下面链接里的号码换成你的 WhatsApp 号码 -->
-      <a href="https://wa.me/你的号码" class="whatsapp-btn" target="_blank">
-        立即添加 WhatsApp 咨询
-      </a>
-      <p class="note">（点击上方按钮添加，号码后续自行替换）</p>
+  <header class="hero">
+    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="" fetchpriority="high">
+    <div class="wrap">
+      <h1>Fragen zu Aktien?</h1>
+      <p id="intro">Wählen Sie ein Thema und kopieren Sie die passende Frage für WhatsApp.</p>
     </div>
   </header>
-
-  <div class="container">
-    <section>
-      <h2>投资理念</h2>
-      <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80" alt="股票走势" class="section-img">
-      <p>我们专注于通过追踪主力资金流向，进行价值投资与中小型股波段操作相结合的策略。核心目标是在严格控制风险的前提下，通过精选标的和轮动操作，实现稳定增值。</p>
-      <p>不同于传统的长线持有或盲目追高，我们更注重资金真实流向的判断、波段节奏的把握，以及风险的优先管理。私人团队模式，不收取管理费，强调长期合作与共赢。</p>
+  <main class="wrap">
+    <section class="contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="composer-head">
+        <h2 id="contact-title" class="title">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23.2a13 13 0 1 1 4.3 4.1L3 29Z"/><path fill="currentColor" stroke="none" d="M11.3 8.9c.5 0 .8.1 1 .7l1.3 3.1c.2.5.1.8-.1 1.1l-1 1.2c-.2.3-.2.5.1.9a12 12 0 0 0 4.8 4.1c.4.2.6.2.9-.1l1.5-1.8c.3-.4.6-.4 1.1-.2l3 1.5c.4.2.5.4.5.8 0 2.2-1.8 3.7-4.1 3.6-2.4-.1-6.5-2.1-9.5-5.8-1.4-1.8-2.8-3.8-2.6-5.9.1-1.2.7-2.1 1.6-2.9.4-.3.8-.3 1.5-.3Z"/></svg>
+          Ihre WhatsApp-Nachricht
+        </h2>
+        <fieldset id="topics" hidden>
+          <legend class="visually-hidden">Thema für die Nachricht auswählen</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="thema" value="auswahl" checked><span>Aktienauswahl</span></label>
+            <label class="choice"><input type="radio" name="thema" value="risiken"><span>Risiken</span></label>
+            <label class="choice"><input type="radio" name="thema" value="ablauf"><span>Ablauf</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="preview">
+        <p id="question" class="question" aria-live="polite" aria-atomic="true">Guten Tag, worauf achten Sie bei der Auswahl einer Aktie? Können Sie mir das an einem Beispiel erklären?</p>
+        <button class="action" type="button" id="copy" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.8A1.8 1.8 0 0 0 13.7 3H5a2 2 0 0 0-2 2v8.7a1.8 1.8 0 0 0 1.8 1.8H5"/></svg>
+          Nachricht kopieren
+        </button>
+        <a class="action" id="chat" hidden target="_blank" rel="noopener noreferrer">WhatsApp öffnen</a>
+      </div>
+      <p id="notice" class="notice">Der direkte WhatsApp-Chat ist derzeit nicht verfügbar. Sie können die Frage schon jetzt kopieren.</p>
+      <p id="feedback" class="feedback" role="status"></p>
+      <noscript>Markieren Sie den Text der Frage und kopieren Sie ihn über das Menü Ihres Browsers.</noscript>
     </section>
 
-    <section>
-      <h2>投资方式</h2>
-      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="数据分析" class="section-img">
-      <ul>
-        <li><strong>主力资金追踪</strong>：通过长期观察与分析，识别大资金真实流入方向，顺势而为。</li>
-        <li><strong>价值投资 + 中小盘波段</strong>：既关注基本面与业绩支撑，又利用中小型股的弹性进行波段操作。</li>
-        <li><strong>轮动操作</strong>：精选 3-5 只标的进行轮轴操作，控制单一个股风险，提高资金利用率。</li>
-        <li><strong>风险优先</strong>：严格止盈止损、分批建仓与减仓，强调先验证实力、循序渐进。</li>
-      </ul>
+    <section class="feature intro">
+      <div>
+        <h2>Wie wählen wir Aktien aus?</h2>
+        <p>Wir vergleichen den Aktienkurs mit dem geschätzten Wert des Unternehmens. Dabei betrachten wir die Geschäftszahlen und beobachten, wohin das Kapital großer Anleger fließt.</p>
+        <p>Bei kleinen und mittleren Unternehmen beziehen wir auch kurzfristige Kursschwankungen ein. Vor jedem Einstieg legen wir fest, welches Risiko wir eingehen wollen.</p>
+        <p>Wir arbeiten als privates Team und erheben keine Verwaltungsgebühr.</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Börsenkurse auf einer Anzeigetafel">
     </section>
 
-    <section>
-      <h2>六大专业团队</h2>
-      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="专业团队" class="section-img">
-      <p>我们的核心竞争力来自于分工明确、协同运作的专业团队：</p>
-      <div class="teams">
-        <div class="team-card">
-          <strong>调研团队</strong>
-          <p>从海量标的中精选优质股票（例如从4000只中筛选出100只重点关注），注重业绩、热门度与特色优势。</p>
-        </div>
-        <div class="team-card">
-          <strong>风险控制 + 主力资金追踪团队</strong>
-          <p>对精选标的进行 2-3 年长期追踪，识别主力隐藏手法与真实资金流向，将风险控制放在首位。</p>
-        </div>
-        <div class="team-card">
-          <strong>精算师团队</strong>
-          <p>根据整体资金规模与市场情况，精确计算买卖点位，协助团队制定科学的操作计划。</p>
-        </div>
-        <div class="team-card">
-          <strong>公关团队</strong>
-          <p>及时处理负面消息与舆情，维护信息保密与客户利益，避免不必要的干扰。</p>
-        </div>
-        <div class="team-card">
-          <strong>AI 技术团队</strong>
-          <p>24 小时持续工作，利用数据与模型辅助分析，提升效率与决策支持能力。</p>
-        </div>
-        <div class="team-card">
-          <strong>整体协同</strong>
-          <p>各团队紧密配合，从选股、追踪、执行到风控形成完整闭环，区别于单一信号或个人操作。</p>
-        </div>
+    <section class="feature">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Auswertung von Daten auf einem Laptop">
+      <div>
+        <h2>Wie gehen wir dabei vor?</h2>
+        <dl>
+          <dt>Kapitalflüsse beobachten</dt>
+          <dd>Wir vergleichen Kursverlauf und Handelsvolumen über längere Zeit, um Hinweise auf größere Käufe oder Verkäufe zu finden.</dd>
+          <dt>Unternehmen bewerten</dt>
+          <dd>Wir prüfen, wie sich Umsatz und Gewinn entwickeln und ob die Bewertung dazu passt.</dd>
+          <dt>Positionen anpassen</dt>
+          <dd>Wir beobachten drei bis fünf ausgewählte Aktien und passen ihre Gewichtung an die Marktlage an.</dd>
+          <dt>Risiken berücksichtigen</dt>
+          <dd>Wir kaufen und verkaufen in Etappen. Vorab bestimmen wir, wann wir Gewinne mitnehmen oder Verluste begrenzen wollen.</dd>
+        </dl>
       </div>
     </section>
 
-    <section class="cta-box">
-      <h2>了解更多详情</h2>
-      <p>想进一步了解具体操作方式、合作流程或当前关注标的，欢迎添加 WhatsApp 直接沟通。</p>
-      <a href="https://wa.me/你的号码" class="whatsapp-btn" target="_blank">
-        添加 WhatsApp
-      </a>
+    <section class="feature team">
+      <div>
+        <h2>Wer übernimmt welche Aufgabe?</h2>
+        <p>Öffnen Sie einen Bereich, um mehr über die Arbeit im Team zu erfahren.</p>
+        <details><summary>Unternehmensanalyse</summary><p>Wir vergleichen Geschäftszahlen, Marktinteresse und Wettbewerbsvorteile. So wählen wir zum Beispiel aus 4.000 Aktien rund 100 für die genauere Analyse aus.</p></details>
+        <details><summary>Risiken und Kapitalflüsse</summary><p>Wir verfolgen ausgewählte Aktien zwei bis drei Jahre lang und prüfen, wie sich auffällige Kapitalbewegungen auf das Risiko auswirken können.</p></details>
+        <details><summary>Mathematische Analyse</summary><p>Wir berechnen anhand des verfügbaren Kapitals und der Marktlage mögliche Einstiegs- und Ausstiegskurse.</p></details>
+        <details><summary>Kommunikation</summary><p>Wir ordnen aktuelle Meldungen ein und behandeln vertrauliche Informationen mit Sorgfalt.</p></details>
+        <details><summary>Datenanalyse mit KI</summary><p>Modelle werten rund um die Uhr Marktdaten aus. Das Team prüft die Ergebnisse und bezieht sie in seine Analyse ein.</p></details>
+        <details><summary>Zusammenarbeit</summary><p>Die Beteiligten stimmen die Auswahl der Aktien, die Beobachtung der Kurse und die Risikoprüfung aufeinander ab.</p></details>
+      </div>
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Gemeinsame Besprechung im Team">
     </section>
-  </div>
-
+  </main>
   <footer>
-    <p>私人团队服务 · 风险控制优先 · 长期合作共赢</p>
+    <div class="wrap">
+      <a class="back" href="#kontakt">Zur WhatsApp-Nachricht <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      <p>Diese Informationen ersetzen keine persönliche Anlageberatung. Aktien können an Wert verlieren. Ein vollständiger Verlust des eingesetzten Kapitals ist möglich.</p>
+    </div>
   </footer>
+  <script>
+    const whatsappNumber = "";
+    const get = id => document.getElementById(id);
+    const question = get("question");
+    const copyButton = get("copy");
+    const chatLink = get("chat");
+    const feedback = get("feedback");
+    const messages = {
+      auswahl: question.textContent,
+      risiken: "Guten Tag, wie schätzen Sie die Risiken einer Aktie ein? Was tun Sie, wenn der Kurs deutlich fällt?",
+      ablauf: "Guten Tag, wie läuft ein erstes Gespräch ab und welche Kosten können bei einer Zusammenarbeit entstehen?"
+    };
+    const hasContact = /^[1-9][0-9]{6,14}$/.test(whatsappNumber);
+    get("topics").hidden = false;
+    if (hasContact) {
+      get("intro").textContent = "Wählen Sie ein Thema und öffnen Sie den Chat auf WhatsApp.";
+      get("notice").textContent = "Sie können die Nachricht in WhatsApp ändern und selbst auf „Senden“ tippen.";
+    }
+    copyButton.hidden = hasContact;
+    chatLink.hidden = !hasContact;
+    function showQuestion() {
+      const topic = document.querySelector('input[name="thema"]:checked').value;
+      question.textContent = messages[topic];
+      feedback.textContent = "";
+      if (hasContact) chatLink.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(question.textContent);
+    }
+    get("topics").addEventListener("change", showQuestion);
+    showQuestion();
+    copyButton.addEventListener("click", async () => {
+      const text = question.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (text === question.textContent) feedback.textContent = "Nachricht kopiert. Sie können sie jetzt in WhatsApp einfügen.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(question);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = "Der Text ist markiert. Wählen Sie „Kopieren“ im Menü Ihres Geräts.";
+      }
+    });
+  </script>
 </body>
 </html>
